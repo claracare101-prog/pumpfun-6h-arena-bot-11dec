@@ -14,6 +14,11 @@
 // Dev-window (24h) grade of this parameter set on the twin Azazex slug:
 // net +0.656 SOL, 98 coins, max drawdown 0.054, guardrail met. The final window is
 // a different 6 hours, so that number is a sanity check, not a forecast.
+// Guardrail arithmetic for the 6h final: the dev rate (98 round trips / 24h)
+// projects to roughly 24 coins in 6h, above the 20-coin minimum bar, so the
+// entry filter is deliberately left at its dev setting rather than loosened:
+// loosening maxBuyers from 2 to 3 was measured to destroy the dev score
+// (+0.656 -> -1.07 SOL), which costs far more than the guardrail margin buys.
 
 import { BPS, type Batch, type BotState, type OrderInput, type Pubkey } from './vendor/agentfun-bot.ts';
 
